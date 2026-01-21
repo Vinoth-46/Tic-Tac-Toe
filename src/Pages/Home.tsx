@@ -4,7 +4,7 @@ import axios from "axios";
 
 type Player = "X" | "O" | null;
 type Mode = "easy" | "hard";
-type AiProvider = "local" | "deepseek" |"gemini";
+type AiProvider = "local" | "deepseek" | "gemini" | "claude";
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 
@@ -108,6 +108,7 @@ Return a single integer (0-8) representing your chosen move. Do nothing else.`;
     local: "deepseek/deepseek-chat",
     deepseek: "deepseek/deepseek-chat",
     gemini: "google/gemini-pro",
+    claude: "anthropic/claude-3-haiku",
   };
 
   const model = modelMap[provider];
@@ -231,14 +232,14 @@ const Home: React.FC = () => {
     gameResult === "Draw"
       ? "It's a Draw!"
       : gameResult === "X"
-      ? "You Win 🎉"
-      : gameResult === "O"
-      ? "AI Wins 🤖"
-      : thinking
-      ? "AI is thinking..."
-      : isXNext
-      ? "Your turn"
-      : "AI's turn";
+        ? "You Win 🎉"
+        : gameResult === "O"
+          ? "AI Wins 🤖"
+          : thinking
+            ? "AI is thinking..."
+            : isXNext
+              ? "Your turn"
+              : "AI's turn";
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-start bg-gradient-to-br from-gray-900 to-gray-800 text-white p-6">
